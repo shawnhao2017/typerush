@@ -22,7 +22,7 @@ async function render() {
   );
 }
 
-test("server-renders the completed Type Rush game", async () => {
+test("server-renders the Type Rush online entry shell", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
@@ -30,7 +30,9 @@ test("server-renders the completed Type Rush game", async () => {
   const html = await response.text();
   assert.match(html, /<title>TYPE RUSH/);
   assert.match(html, /重力打字对决/);
-  assert.match(html, /开始对决/);
-  assert.match(html, /1V1 对战电脑/);
+  assert.match(html, /正在检查登录状态/);
+  assert.match(html, /玩家入口/);
+  assert.match(html, /连接玩家平台/);
+  assert.match(html, /相同首字母会保持候选/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/);
 });

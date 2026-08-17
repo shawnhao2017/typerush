@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: type-rush
+  labels:
+    app.kubernetes.io/part-of: type-rush
+    app.kubernetes.io/environment: local
